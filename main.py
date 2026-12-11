@@ -9,8 +9,15 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the dated prediction's 1-200 character one-line gate."""
+    if not 1 <= len(line) <= 200 or "\n" in line:
+        raise ValueError(f"invalid entry length: {len(line)}")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
+    validate(LINE)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
